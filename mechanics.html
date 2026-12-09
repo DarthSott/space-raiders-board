@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Звёздный улов · Схема механик</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#0d0b1c;color:#e8e6f5;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+nav{position:sticky;top:0;background:#120f2a;z-index:5;border-bottom:1px solid #2c2760}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:54px}
+.brand{font-weight:800;letter-spacing:.06em;white-space:nowrap;text-decoration:none;color:#ff6eb4}
+.links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:thin}
+.links a{font-size:14px;text-decoration:none;white-space:nowrap;padding:10px 0;color:#bdb8e6}.links a:hover{color:#ffd64a}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#26bebd}
+header.hero{margin-top:28px;background:#171338;border:1px solid #2c2760;padding:clamp(20px,3.4vw,44px)}
+h1{font:normal clamp(32px,5vw,56px)/1.05 Georgia,serif;margin:10px 0 14px}
+.lead{max-width:760px;color:#d7d3f2;font-size:17px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:14px;color:#bdb8e6}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.g{background:#3ddc97}.p{background:#a67cff}
+/* core loop */
+.loop{margin-top:34px}
+h2{font:normal clamp(24px,3vw,36px)/1.15 Georgia,serif;margin:0 0 6px}
+.sub{color:#a9a5cf;font-size:14px;margin:0 0 16px}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;counter-reset:st}
+.step{flex:1 1 170px;min-width:150px;background:#15112f;border:1px solid #2c2760;border-radius:6px;padding:14px 14px 12px;position:relative;margin:0 26px 14px 0}
+.step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:18px;height:2px;background:#ffd64a}
+.step:not(:last-child)::before{content:"";position:absolute;right:-24px;top:calc(50% - 5px);border:6px solid transparent;border-left-color:#ffd64a}
+.step b{display:block;color:#ffd64a;font-size:15px;margin-bottom:3px}
+.step span{font-size:13.5px;color:#cfcbee}
+.step .n{position:absolute;top:-10px;left:10px;background:#ff6eb4;color:#0d0b1c;font-weight:800;font-size:12px;border-radius:10px;padding:0 8px}
+.back{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;font-size:14px;color:#cfcbee}
+.back div{border:1px dashed #3a3380;border-radius:6px;padding:8px 12px}
+.back b{color:#34d8c9}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 14px}
+.tools input{flex:1 1 220px;background:#0a0818;border:1px solid #3a3380;color:#e8e6f5;border-radius:6px;padding:10px 12px;font-size:15px}
+.tools input:focus{outline:2px solid #26bebd;outline-offset:1px}
+.btn{background:#1d1844;border:1px solid #3a3380;color:#e8e6f5;border-radius:6px;padding:9px 12px;font-size:14px;cursor:pointer}
+.btn:hover{border-color:#ffd64a}.btn.on{background:#26bebd;color:#0d0b1c;border-color:#26bebd;font-weight:700}
+/* groups */
+.group{border:1px solid #2c2760;background:#171338;border-radius:8px;margin:0 0 14px;overflow:hidden}
+.group>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.group>summary::-webkit-details-marker,.item>summary::-webkit-details-marker{display:none}
+.group>summary h3{margin:0;font-size:clamp(18px,2.4vw,22px);flex:1}
+.group>summary .cnt{font-size:13px;color:#a9a5cf;white-space:nowrap}
+.chev{width:12px;height:12px;border-right:2px solid #ffd64a;border-bottom:2px solid #ffd64a;transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open]>summary .chev{transform:rotate(45deg)}
+.gbody{padding:0 12px 12px;display:grid;gap:8px}
+.gintro{margin:0 6px 4px;color:#bdb8e6;font-size:14.5px}
+.item{background:#15112f;border:1px solid #2c2760;border-left:4px solid #3ddc97;border-radius:6px}
+.item.prod{border-left-color:#a67cff}
+.item>summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;align-items:center;gap:10px}
+.item>summary .t{flex:1;font-weight:650}
+.item>summary .s{font-size:13px;color:#a9a5cf;font-weight:400;display:block}
+.tag{font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.tag.g{background:rgba(61,220,151,.15);color:#3ddc97}.tag.p{background:rgba(166,124,255,.18);color:#c3a8ff}
+.ibody{padding:0 14px 12px 14px;color:#d7d3f2;font-size:14.5px}
+.ibody ul{margin:0;padding-left:18px}.ibody li{margin:4px 0}
+.ibody b{color:#ffd64a;font-weight:650}
+.num{color:#34d8c9;font-weight:650}
+/* campaign path */
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path li{position:relative;padding:0 0 14px 30px;font-size:14.5px;color:#d7d3f2}
+.path li::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:#ff6eb4}
+.path li::after{content:"";position:absolute;left:10px;top:18px;bottom:0;width:2px;background:#3a3380}
+.path li:last-child::after{display:none}
+.path b{color:#ffd64a}.path .tm{color:#34d8c9;font-size:13px;white-space:nowrap}
+.hide{display:none!important}
+footer{color:#8f8ac0;font-size:13px;padding:30px 0 40px}
+@media (max-width:640px){
+  .step{flex-basis:100%;margin-right:0;margin-bottom:22px}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-18px;width:2px;height:14px}
+  .step:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-24px;border-left-color:transparent;border-top-color:#ffd64a}
+  .group>summary .cnt{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">Space Raiders</a><div class="links">
+<a href="#loop">Цикл</a><a href="#catch">Ловля</a><a href="#route">Маршрут и арена</a><a href="#hold">Трюм и мердж</a><a href="#tree">Дерево</a><a href="#meta">Мета</a><a href="#campaign">Кампания</a><a href="#service">Сервис</a><a href="#prod">Продакшен</a><a href="index.html">Доска референсов ↗</a>
+</div></div></nav>
+
+<main class="wrap">
+<header class="hero">
+  <div class="kicker">Схема механик · Space Raiders · обновлено 09.12.2026</div>
+  <h1>Звёздный улов</h1>
+  <p class="lead">Как устроена игра сейчас: цикл «база → маршрут → забег → база», ловля лучом, трюм-сетка с мерджем, дерево улучшений, коллекция девушек и кампания до финала с титрами. Нажми на раздел или механику, чтобы раскрыть подробности.</p>
+  <div class="legend"><span><i class="dot g"></i>уже играется в джем-прототипе</span><span><i class="dot p"></i>ждёт продакшена (Unity, Steam)</span></div>
+</header>
+
+<section class="loop" id="loop">
+  <h2>Основной цикл</h2>
+  <p class="sub">Одна партия по маршруту. Покупки на базе меняют следующий маршрут.</p>
+  <div class="steps">
+    <div class="step"><i class="n">1</i><b>База</b><span>продажа трюма, дерево улучшений, коллекции, маскот</span></div>
+    <div class="step"><i class="n">2</i><b>Карта маршрута</b><span>5 шагов, выбор узла из доступных, мердж в трюме</span></div>
+    <div class="step"><i class="n">3</i><b>Забег</b><span>ловля лучом на арене, топливо, угрозы, эвакуация</span></div>
+    <div class="step"><i class="n">4</i><b>Итог забега</b><span>улов ложится в трюм, дальше следующий шаг</span></div>
+    <div class="step"><i class="n">5</i><b>Конец маршрута</b><span>«Домой» или «Глубже»</span></div>
+  </div>
+  <div class="back">
+    <div><b>Домой →</b> телепорт на базу, весь улов продаётся</div>
+    <div><b>Глубже →</b> ещё один шаг карты, рыба дороже, риск выше</div>
+    <div><b>Аварийный возврат →</b> топливо или корпус на нуле, часть трюма теряется</div>
+  </div>
+</section>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="Найти механику: мердж, Вега, топливо…" aria-label="Поиск по механикам">
+  <button class="btn" id="openAll" type="button">Раскрыть всё</button>
+  <button class="btn" id="closeAll" type="button">Свернуть всё</button>
+  <button class="btn" data-f="all" type="button">Все</button>
+  <button class="btn" data-f="g" type="button">Прототип</button>
+  <button class="btn" data-f="p" type="button">Продакшен</button>
+</div>
+
+<details class="group" id="catch" open><summary><h3>Ловля</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Катер идёт за курсором. Рыба в радиусе луча подсекается кликом, дальше мини-игра поклёвки и вытягивание.</p>
+<details class="item"><summary><span class="t">Поклёвка в 4 формах<span class="s">ползунок, маятник, петля, ритм</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Нажать в момент, когда бегунок в окне. Есть <b>идеальное</b> и <b>хорошее</b> окно.</li><li>Ритм: несколько окон подряд за один проход.</li><li>Промах: рыба срывается.</li></ul></div></details>
+<details class="item"><summary><span class="t">Подсечка и Резонанс<span class="s">серия идеальных подсечек до ×1,5</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Каждая идеальная подсечка подряд повышает множитель цены улова, до <span class="num">×1,5</span>.</li><li>Обычная подсечка или промах сбрасывает серию.</li></ul></div></details>
+<details class="item"><summary><span class="t">Вытягивание<span class="s">клики, дроны, охлаждение луча</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Шкала вытягивания заполняется кликами, у крупной рыбы больше прочности.</li><li>Дроны жмут за игрока.</li><li>После подсечки луч остывает. Прокачка сокращает откат, на максимуме его нет.</li></ul></div></details>
+<details class="item"><summary><span class="t">АВТО и Сопроцессор<span class="s">автозахват с фильтром видов</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Автозахват сам цепляет рыбу, игрок выбирает, каких видов брать.</li><li>Сопроцессор подсекает за игрока.</li></ul></div></details>
+<details class="item"><summary><span class="t">Мультизахват<span class="s">до 4 лучей, Расщепитель</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li><b>Спаренный излучатель</b>: дополнительные лучи цепляют соседних рыб в той же вытяжке, всего до <span class="num">4</span> лучей.</li><li><b>Расщепитель</b>: шанс получить копию пойманной рыбы.</li><li>Если пока шла вытяжка трюм заполнился, рыба, которая не влезла, уплывает.</li></ul></div></details>
+<details class="item"><summary><span class="t">Умения<span class="s">импульс, Сверхимпульс, сеть, приманки</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li><b>Q</b>: импульс оглушает рыбу вокруг, Сверхимпульс сильнее.</li><li><b>F</b>: магнитная сеть сама собирает рыбу.</li><li><b>R</b>: приманка подтягивает рыбу к катеру.</li></ul></div></details>
+<details class="item"><summary><span class="t">Стати рыбы<span class="s">от малька до царь-рыбы, золотые ×4</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>У каждой пойманной рыбы стать, она влияет на цену.</li><li>Золотая рыба стоит в <span class="num">4</span> раза дороже.</li><li>Новый вид открывает карточку в Ксенариуме.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="route"><summary><h3>Маршрут и арена</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Маршрут: карта из 5 шагов, на каждом выбор из доступных узлов. Трюм общий на весь маршрут.</p>
+<details class="item"><summary><span class="t">Узлы карты<span class="s">забег, контрабандист, мастерская, «?», телепорт</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li><b>Забег</b>: арена с рыбой, у каждой своя «погода» (туманность, астероиды, глубина).</li><li><b>Контрабандист</b>: продать трюм посреди маршрута.</li><li><b>Мастерская</b>: временное улучшение на маршрут.</li><li><b>«?»</b>: событие или находка.</li><li><b>Телепорт на базу</b>.</li></ul></div></details>
+<details class="item"><summary><span class="t">Корабль<span class="s">топливо, корпус, трюм</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Топливо своё в каждом забеге.</li><li>Корпус получает урон от астероидов и угроз, ремонт на базе бесплатно, на карте за кредиты.</li><li>Трюм в клетках, подробнее в разделе «Трюм и мердж».</li></ul></div></details>
+<details class="item"><summary><span class="t">Эвакуация и аварийный возврат<span class="s">выйти вовремя или потерять часть улова</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Эвакуация: долететь до точки выхода, улов сохраняется.</li><li>Аварийный возврат: топливо или корпус на нуле. Теряется <span class="num">50 %</span> трюма, самая дорогая часть, и ещё <span class="num">+10 %</span> за каждый уход «Глубже», максимум <span class="num">90 %</span>.</li><li>Эхолот показывает, где рыба.</li></ul></div></details>
+<details class="item"><summary><span class="t">«Глубже»<span class="s">продление маршрута</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>В конце маршрута выбор: «Домой» или «Глубже».</li><li>Глубже: ещё шаг карты, рыба дороже, на каждой арене угроза, при аварии теряется больше трюма.</li><li>Трюм остаётся с игроком.</li></ul></div></details>
+<details class="item"><summary><span class="t">Флот<span class="s">катера, буксир, радар</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Вспомогательные катера ловят рядом, у каждого свой трюм на маршрут.</li><li>Узел «Грузовой отсек катера» расширяет трюм катера.</li></ul></div></details>
+<details class="item"><summary><span class="t">Угрозы<span class="s">метеоры, пираты, хищная тень</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Бьют по корпусу и мешают ловить. На «Глубже» угроза есть на каждой арене.</li></ul></div></details>
+<details class="item"><summary><span class="t">Заповедник<span class="s">Фиолетовая книга, маяк, полиция</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Виды из Фиолетовой книги ловить запрещено: за них растут звёзды розыска, прилетает полиция.</li><li>Маяк заповедника сообщает о браконьере.</li><li>5 пойманных краснокнижных открывают Тайник деда, секретное дерево браконьера.</li></ul></div></details>
+<details class="item"><summary><span class="t">Находки<span class="s">тайники, контейнеры, голодиски, капсулы</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Чтобы забрать находку, нужно постоять рядом.</li><li>Ящик может оказаться ловушкой.</li><li>Голодиски: записи капитана, капсулы ведут к Разлому (см. «Кампания»).</li><li>Белый Странник: редкая встреча.</li></ul></div></details>
+<details class="item"><summary><span class="t">Разлом<span class="s">безумие, миражи, босс</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Особая арена: вместо топлива шкала безумия, рыба-миражи, щупальца бьют по корпусу.</li><li>Босс Улл-Шаггат побеждается в <span class="num">3</span> фазы, по фазе за визит.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="hold"><summary><h3>Трюм и мердж</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Трюм виден на карте маршрута сеткой клеток. Две одинаковые рыбы одного тира сливаются в одну дороже.</p>
+<details class="item"><summary><span class="t">Трюм-сетка<span class="s">от 8 до 28 клеток</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Размер по уровню прокачки: <span class="num">8, 10, 12, 15, 18, 21, 24, 28</span> клеток.</li><li>Крупная рыба (кит) занимает <span class="num">2</span> клетки.</li><li>Полный трюм: новую рыбу не подсечь.</li><li>«За борт»: выбросить рыбу, чтобы освободить место.</li></ul></div></details>
+<details class="item"><summary><span class="t">Мердж<span class="s">тиры I-V</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Перетащить рыбу на такую же рыбу того же тира: получается одна рыба тиром выше.</li><li>Цена новой рыбы: сумма двух цен <span class="num">×1,15</span>. Рыба V тира стоит примерно в <span class="num">28</span> раз дороже рыбы I тира.</li><li>Максимум V тир.</li></ul></div></details>
+<details class="item"><summary><span class="t">Квантовый пресс<span class="s">мердж сам при поимке</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Узел дерева, открывается после прокачки трюма и дронов.</li><li>Пойманная рыба сразу сливается с такой же в трюме.</li><li>Маскот комментирует удачные слияния.</li></ul></div></details>
+<details class="item"><summary><span class="t">Трюмы катеров<span class="s">свой трюм у каждого катера</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Вместимость трюма катера: <span class="num">3 + 2</span> клетки за уровень.</li><li>Рыбу можно перекладывать между трюмами флота.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="tree"><summary><h3>Дерево улучшений</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Около 150 уровней улучшений за кредиты. Каждая покупка меняет следующий забег.</p>
+<details class="item"><summary><span class="t">Кластеры и стыки<span class="s">по мотивам Path of Exile</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>8 веток расходятся от центра кольцами кластеров.</li><li>Между соседними ветками стоят узлы-стыки: они требуют прокачки обеих веток.</li><li>Камера: обзор всего дерева и зум в ветку.</li></ul></div></details>
+<details class="item"><summary><span class="t">Туман<span class="s">дерево открывается постепенно</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Видны купленные узлы и соседние с ними, дальше узлы под «?».</li><li>Ключи от некоторых веток выдаёт маскот через задания.</li></ul></div></details>
+<details class="item"><summary><span class="t">Ветки<span class="s">излучатель, корабль, трюм, дроны, флот, навигация…</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Мощность и окно подсечки, радиус луча, охлаждение.</li><li>Топливо, двигатель, корпус, трюм.</li><li>Дроны, сеть, мультизахват, Расщепитель, Квантовый пресс.</li><li>Флот: катера, баки, грузовой отсек, автопилот.</li><li>Радар, эхолот, дальность маршрута.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Новые узлы ловли<span class="s">Тяговый луч, Колодец, Стазис, Решётка, Косяк, Рой, Перегрузка, Гармоника</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Узлы, которые меняют правила ловли, а не только числа.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Новые узлы арены<span class="s">Эхолот Mk II, Сканер фауны, Аварийная капсула, Сеть-шлейф</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Расширение навигации и спасения улова.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="meta"><summary><h3>Мета и коллекции</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<details class="item"><summary><span class="t">Ксенариум<span class="s">журнал видов</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Карточки видов: стати, уровни мастерства, вехи.</li></ul></div></details>
+<details class="item"><summary><span class="t">5 девушек экипажа<span class="s">фрагменты, бонусы, синергии</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>По <span class="num">5</span> фрагментов на девушку, фрагменты падают с улова.</li><li>Первый фрагмент гарантирован в учебном полёте. До первой девушки страховка срабатывает каждые <span class="num">12</span> уловов, потом каждые <span class="num">30</span>.</li><li>Вега приходит второй: с неё начинается путь к Разлому.</li><li>Каждая даёт свой бонус, пары дают синергии.</li><li>Когда собраны все, фрагмент превращается в кредиты (Эхо).</li></ul></div></details>
+<details class="item"><summary><span class="t">Маскот<span class="s">рация, эмоции, задания</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Комментирует ловлю, мердж и события.</li><li>Выдаёт задания и ключи от веток дерева.</li><li>Есть пасхалка.</li></ul></div></details>
+<details class="item"><summary><span class="t">Дрейф флота<span class="s">доход, пока игрока нет</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Катера ловят, пока игра закрыта. Срок задаёт Автопилот, бонус дают девушки.</li></ul></div></details>
+<details class="item"><summary><span class="t">Обучение и интро<span class="s">учебный полёт, послания капитана</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Учебный маршрут объясняет ловлю, трюм и карту.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Торговля<span class="s">Контракты гильдии, Криокамера, Спонсор, Глубинный охотник</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Куда тратить кредиты после прокачки дерева.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Новые девушки и Реликты Бездны<span class="s">расширение коллекции</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Больше пяти девушек, редкие реликты.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="campaign"><summary><h3>Кампания и финал</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Вместо престижа: сюжет про пропавшего капитана «Терпения» и финал с титрами. Время указано по замерам бота после правок баланса, это ориентир.</p>
+<div class="item"><div class="ibody" style="padding-top:12px"><ol class="path">
+<li><b>Учебный полёт</b>: первый фрагмент девушки. <span class="tm">~3-5 мин</span></li>
+<li><b>Первые покупки и мердж</b> в трюме. <span class="tm">~1-5 мин</span></li>
+<li><b>Первая девушка</b> в экипаже. <span class="tm">~5-8 мин</span></li>
+<li><b>Вега</b> (открывается с 6 уровней дерева): начинает слышать капсулы капитана.</li>
+<li><b>5 капсул капитана</b>: в забегах с 3-го шага маршрута, с 5-го шага может найтись вторая.</li>
+<li><b>Разлом</b> появляется на карте. Босс Улл-Шаггат: 3 фазы, после первой встречи возвращается на маршрут с шансом 50 %.</li>
+<li><b>Финал</b>: на базе эпилог и титры. Кнопка «Титры» появляется в настройках.</li>
+<li><b>Пост-гейм</b>: ловля продолжается, Разлом иногда возвращается.</li>
+</ol></div></div>
+<details class="item prod"><summary><span class="t">Расширенный финал<span class="s">Врата, Левиафан</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Финальная арена и босс поверх текущего финала с титрами.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Пост-гейм<span class="s">охота по заказу, полный автомат, 100 %</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Цели после финала.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Режим «Контракт»<span class="s">квоты, аугментации, Endless</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Отдельный режим с квотами улова.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="service"><summary><h3>Сервис и режимы</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<details class="item"><summary><span class="t">Сохранения в браузере<span class="s">чинятся при загрузке</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Старые и битые сейвы чинятся при загрузке: уровни и тиры обрезаются до лимитов.</li><li>Улов незаконченного маршрута при закрытой вкладке возвращается грузом.</li><li>Груз больше трюма продаётся автоматически.</li></ul></div></details>
+<details class="item"><summary><span class="t">Локализация RU и EN<span class="s">переключатель в настройках</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Весь интерфейс и тексты, включая финал и титры.</li></ul></div></details>
+<details class="item"><summary><span class="t">Яркая графика<span class="s">в духе Pixel Orbit, включена по умолчанию</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Свечение луча, контуры рыб цвета вида, угольки. Выключается в настройках.</li></ul></div></details>
+<details class="item"><summary><span class="t">Бот-тестировщик<span class="s">прогон, сейвы, баланс</span></span><span class="tag g">прототип</span></summary><div class="ibody"><ul><li>Скрипт проходит игру вместо игрока и проверяет, что ничего не сломалось. Подробности в доке про бота.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Steam<span class="s">лидерборды, ачивки, Steam Cloud</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Интеграция для релиза.</li></ul></div></details>
+<details class="item prod"><summary><span class="t">Сохранения Unity<span class="s">JSON, версии, экспорт кода</span></span><span class="tag p">продакшен</span></summary><div class="ibody"><ul><li>Перенос системы сохранений прототипа в Unity.</li></ul></div></details>
+</div></details>
+
+<details class="group" id="prod"><summary><h3>Продакшен: всё, что ждёт Unity</h3><span class="cnt"></span><i class="chev"></i></summary><div class="gbody">
+<p class="gintro">Сводка фиолетовых пунктов из разделов выше. Их нет в джем-прототипе.</p>
+<div id="prodList" style="display:grid;gap:8px"></div>
+</div></details>
+</main>
+
+<footer><div class="wrap">Звёздный улов · Space Raiders · схема механик. <a href="index.html">Доска референсов</a></div></footer>
+
+<script>
+const groups=[...document.querySelectorAll('.group')];
+// counts
+groups.forEach(g=>{const it=g.querySelectorAll(':scope>.gbody>.item'),pr=g.querySelectorAll(':scope>.gbody>.item.prod').length;const c=g.querySelector('.cnt');if(c&&it.length)c.textContent=(it.length-pr)+' в прототипе'+(pr?' · '+pr+' в продакшене':'');});
+// production summary
+const pl=document.getElementById('prodList');
+document.querySelectorAll('.group:not(#prod) .item.prod').forEach(i=>{const c=i.cloneNode(true);c.removeAttribute('open');pl.appendChild(c);});
+document.querySelector('#prod .cnt').textContent=pl.children.length+' пунктов';
+// open / close all
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+// filters
+let mode='all';const fb=[...document.querySelectorAll('[data-f]')];
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();
+  groups.forEach(g=>{let any=false;g.querySelectorAll('.gbody .item').forEach(i=>{const okM=mode==='all'||(mode==='p')===i.classList.contains('prod')||!i.querySelector('.tag');const okQ=!q||i.textContent.toLowerCase().includes(q);const show=okM&&okQ;i.classList.toggle('hide',!show);if(show){any=true;if(q&&i.tagName==='DETAILS')i.open=true;}});
+    g.querySelectorAll('.gintro').forEach(p=>p.classList.toggle('hide',!!q||mode!=='all'));
+    g.classList.toggle('hide',!any);if(q&&any)g.open=true;});
+  fb.forEach(b=>b.classList.toggle('on',b.dataset.f===mode));}
+fb.forEach(b=>b.onclick=()=>{mode=b.dataset.f;apply();});
+document.getElementById('q').addEventListener('input',apply);apply();
+// a link to a section opens it
+function openHash(){const g=document.getElementById(location.hash.slice(1));if(g&&g.tagName==='DETAILS')g.open=true;}
+addEventListener('hashchange',openHash);openHash();
+</script>
+</body>
+</html>
